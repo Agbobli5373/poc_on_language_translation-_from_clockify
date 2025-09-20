@@ -25,12 +25,132 @@
     "home": "Startseite",
     "about": "Über uns",
     "contact": "Kontakt",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "departments": "Fachbereiche",
+    "references": "Referenzen",
+    "services": "Dienstleistungen"
   },
   "user": {
     "profile": "Profil",
     "preferences": "Einstellungen",
     "logout": "Abmelden",
     "login": "Anmelden"
+  },
+  "brand": {
+    "name": "Indusync"
+  },
+  "auth": {
+    "login": "Anmelden",
+    "register": "Registrieren"
+  },
+  "hero": {
+    "badge": "Industrielle Ausrüstung",
+    "title": "Ihr Partner für bundesweite Betriebsdienstleistungen",
+    "description": "Indusync bringt Unternehmen und qualifizierte Dienstleister effizient zusammen. Unsere Plattform ermöglicht eine transparente Zusammenarbeit mit höchsten Qualitätsstandards.",
+    "contact_button": "Jetzt Kontakt aufnehmen",
+    "become_provider_button": "Dienstleister werden"
+  },
+  "about": {
+    "title": "Über uns",
+    "description": "Indusync ist Ihr zuverlässiger Partner für industrielle Dienstleistungen in ganz Deutschland.",
+    "history": {
+      "title": "Unsere Geschichte",
+      "description": "Mit der Vision, Unternehmen und qualifizierte Dienstleister effizient zu vernetzen, startete InduSync als ambitioniertes Startup. Heute hat sich unsere Plattform im Bereich industrieller Zusammenarbeit etabliert und verbindet Fachunternehmen mit komplexen Projekten. Durch unser starkes Netzwerk, maßgeschneiderte Matching-Algorithmen und verifizierte Referenzen bieten wir passgenaue Lösungen für anspruchsvolle industrielle Anforderungen. So stellen wir sicher, dass Sie stets höchste Qualitätsstandards und verlässliche Partnerschaften finden."
+    },
+    "mission": {
+      "title": "Unsere Mission",
+      "description": "Mit InduSync schaffen wir eine digitale Plattform, die Unternehmen und Handwerksbetriebe in wenigen Klicks vernetzt und so Zeit, Kosten und interne Ressourcen spart. Durch verifizierte Partner und transparente Abläufe ermöglichen wir effiziente, zuverlässige Projekte – für nachhaltigen Erfolg auf beiden Seiten."
+    }
+  },
+  "advantages": {
+    "title": "Unsere Vorteile",
+    "description": "Entdecken Sie unsere spezialisierten Fachbereiche für verschiedene Industriesektoren.",
+    "verified_providers": {
+      "title": "Plattform für geprüfte Dienstleister",
+      "description": "Bei InduSync entdecken Sie handverlesene Fachunternehmen aus den unterschiedlichsten Branchen, die unsere strengen Qualitätskriterien erfüllen und deren Referenzen verifiziert sind. So garantieren wir exzellente Ergebnisse – ganz ohne direkte Vermittlung durch uns."
+    },
+    "nationwide": {
+      "title": "Bundesweite Präsenz",
+      "description": "Profitieren Sie von maßgeschneiderten Lösungen für Ihr Unternehmen – unabhängig vom Standort. Unser Netzwerk deckt ganz Deutschland ab und garantiert lokale Expertise."
+    },
+    "quality_check": {
+      "title": "Strenge Qualitätsprüfung",
+      "description": "Vertrauen Sie auf unseren mehrstufigen Prüfprozess, der nur erstklassige Dienstleister zulässt. Wir garantieren zuverlässige Partnerschaften und Leistungen auf höchstem Niveau."
+    },
+    "digital_access": {
+      "title": "Digitaler Zugang",
+      "description": "Nutzen Sie unsere intuitive Plattform für einen nahtlosen Zugang zu allen Projekten. Die digitale Infrastruktur optimiert die Zusammenarbeit und steigert die Effizienz Ihrer Prozesse."
+    }
+  },
+  "services": {
+    "title": "Dienstleistung",
+    "description": "Entdecken Sie unsere umfassenden Dienstleistungen für Ihren Unternehmenserfolg.",
+    "serious_clients": {
+      "title": "Zugang zu seriösen Auftraggebern",
+      "description": "Erweitern Sie Ihr Netzwerk mit qualifizierten Partnern und erschließen Sie neue Geschäftsmöglichkeiten durch verifizierte Kontakte."
+    },
+    "business_expansion": {
+      "title": "Erweiterung von Geschäftschancen",
+      "description": "Durch bundesweite Vernetzung und Zugang zu Projekten in ganz Deutschland, die zu Ihren Kompetenzen passen."
+    },
+    "optimized_processes": {
+      "title": "Optimierte Prozesse",
+      "description": "Für weniger Verwaltungsaufwand und mehr Zeit für Ihr Kerngeschäft durch digitalisierte Abläufe und zentrale Projektverwaltung."
+    },
+    "trust_based": {
+      "title": "Vertrauensbasierte Zusammenarbeit",
+      "description": "Exzellenz und Kundenzufriedenheit stehen bei uns im Mittelpunkt. Wir schaffen eine Basis für langfristige Geschäftsbeziehungen."
+    }
+  },
+  "cta": {
+    "title": "Bereit für Ihren nächsten Auftrag?",
+    "description": "Registrieren Sie sich jetzt und finden Sie qualifizierte Fachkräfte für Ihre Projekte oder entdecken Sie neue Aufträge für Ihr Unternehmen.",
+    "create_order": "Auftrag erstellen",
+    "become_provider": "Dienstleister werden"
+  },
+  "contact": {
+    "title": "Kontaktieren Sie uns",
+    "description": "Lassen Sie uns gemeinsam Ihre Anforderungen besprechen und die beste Lösung finden. Unser Team steht Ihnen gerne zur Verfügung.",
+    "headquarters": "Hauptsitz",
+    "address": "Industriestraße 1\n10115 Berlin",
+    "phone": "Telefon",
+    "phone_number": "+49 (0) 30 123456789",
+    "email": "E-Mail",
+    "email_address": "info@indusync.de",
+    "send_message": "Nachricht senden",
+    "form": {
+      "name": "Name",
+      "email": "E-Mail",
+      "message": "Nachricht",
+      "submit": "Nachricht senden"
+    }
+  },
+  "footer": {
+    "tagline": "Ihr Partner für professionelle industrielle Dienstleistungen",
+    "copyright": "Erstellt mit Angular & Express",
+    "about_section": {
+      "title": "Über Indusync",
+      "history": "Firmengeschichte",
+      "mission": "Unser Ziel",
+      "career": "Karriere",
+      "newsletter": "Newsletter"
+    },
+    "support_section": {
+      "title": "Kundenbetreuung",
+      "contact": "Kontakt",
+      "training": "Schulungen",
+      "faq": "FAQ",
+      "support": "Support"
+    },
+    "legal_section": {
+      "title": "Rechtliches",
+      "privacy": "Datenschutz",
+      "terms": "AGB",
+      "imprint": "Impressum",
+      "cookies": "Cookie-Richtlinie"
+    }
+  },
+  "common": {
+    "learn_more": "Mehr erfahren"
   }
 }

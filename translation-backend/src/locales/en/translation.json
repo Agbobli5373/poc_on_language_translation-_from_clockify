@@ -25,12 +25,132 @@
     "home": "Home",
     "about": "About",
     "contact": "Contact",
-    "settings": "Settings"
+    "settings": "Settings",
+    "departments": "Departments",
+    "references": "References",
+    "services": "Services"
   },
   "user": {
     "profile": "Profile",
     "preferences": "Preferences",
     "logout": "Logout",
     "login": "Login"
+  },
+  "brand": {
+    "name": "Indusync"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register"
+  },
+  "hero": {
+    "badge": "Industrial Equipment",
+    "title": "Your Partner for Nationwide Industrial Services",
+    "description": "Indusync efficiently connects companies with qualified service providers. Our platform enables transparent collaboration with the highest quality standards.",
+    "contact_button": "Contact Now",
+    "become_provider_button": "Become a Service Provider"
+  },
+  "about": {
+    "title": "About Us",
+    "description": "Indusync is your reliable partner for industrial services throughout Germany.",
+    "history": {
+      "title": "Our Story",
+      "description": "With the vision of efficiently connecting companies and qualified service providers, InduSync started as an ambitious startup. Today, our platform has established itself in the field of industrial collaboration and connects specialized companies with complex projects. Through our strong network, customized matching algorithms and verified references, we offer tailored solutions for demanding industrial requirements. This ensures that you always find the highest quality standards and reliable partnerships."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "description": "With InduSync, we create a digital platform that connects companies and craft businesses in just a few clicks, saving time, costs and internal resources. Through verified partners and transparent processes, we enable efficient, reliable projects – for sustainable success on both sides."
+    }
+  },
+  "advantages": {
+    "title": "Our Advantages",
+    "description": "Discover our specialized departments for various industrial sectors.",
+    "verified_providers": {
+      "title": "Platform for Verified Service Providers",
+      "description": "At InduSync, you'll discover handpicked specialist companies from the most diverse industries that meet our strict quality criteria and whose references are verified. This way, we guarantee excellent results – completely without direct mediation from us."
+    },
+    "nationwide": {
+      "title": "Nationwide Presence",
+      "description": "Benefit from customized solutions for your company – regardless of location. Our network covers all of Germany and guarantees local expertise."
+    },
+    "quality_check": {
+      "title": "Strict Quality Control",
+      "description": "Trust our multi-stage verification process that only allows first-class service providers. We guarantee reliable partnerships and services at the highest level."
+    },
+    "digital_access": {
+      "title": "Digital Access",
+      "description": "Use our intuitive platform for seamless access to all projects. The digital infrastructure optimizes collaboration and increases the efficiency of your processes."
+    }
+  },
+  "services": {
+    "title": "Services",
+    "description": "Discover our comprehensive services for your business success.",
+    "serious_clients": {
+      "title": "Access to Serious Clients",
+      "description": "Expand your network with qualified partners and unlock new business opportunities through verified contacts."
+    },
+    "business_expansion": {
+      "title": "Business Expansion",
+      "description": "Through nationwide networking and access to projects throughout Germany that match your competencies."
+    },
+    "optimized_processes": {
+      "title": "Optimized Processes",
+      "description": "For less administrative effort and more time for your core business through digitized workflows and central project management."
+    },
+    "trust_based": {
+      "title": "Trust-based Collaboration",
+      "description": "Excellence and customer satisfaction are at the heart of what we do. We create a foundation for long-term business relationships."
+    }
+  },
+  "cta": {
+    "title": "Ready for Your Next Order?",
+    "description": "Register now and find qualified professionals for your projects or discover new orders for your business.",
+    "create_order": "Create Order",
+    "become_provider": "Become Service Provider"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "description": "Let's discuss your requirements together and find the best solution. Our team is happy to help you.",
+    "headquarters": "Headquarters",
+    "address": "Industriestraße 1\n10115 Berlin",
+    "phone": "Phone",
+    "phone_number": "+49 (0) 30 123456789",
+    "email": "Email",
+    "email_address": "info@indusync.de",
+    "send_message": "Send Message",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Send Message"
+    }
+  },
+  "footer": {
+    "tagline": "Your partner for professional industrial services",
+    "copyright": "Built with Angular & Express",
+    "about_section": {
+      "title": "About Indusync",
+      "history": "Company History",
+      "mission": "Our Goal",
+      "career": "Career",
+      "newsletter": "Newsletter"
+    },
+    "support_section": {
+      "title": "Customer Support",
+      "contact": "Contact",
+      "training": "Training",
+      "faq": "FAQ",
+      "support": "Support"
+    },
+    "legal_section": {
+      "title": "Legal",
+      "privacy": "Privacy Policy",
+      "terms": "Terms & Conditions",
+      "imprint": "Imprint",
+      "cookies": "Cookie Policy"
+    }
+  },
+  "common": {
+    "learn_more": "Learn More"
   }
 }

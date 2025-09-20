@@ -5,7 +5,7 @@
     "title": "Características",
     "dynamic_translation": "Traducción Dinámica",
     "language_switching": "Cambio de Idioma",
-    "rest_api": "Integración REST API",
+    "rest_api": "Integración API REST",
     "real_time": "Actualizaciones en Tiempo Real"
   },
   "buttons": {
@@ -17,20 +17,140 @@
   },
   "messages": {
     "loading": "Cargando...",
-    "success": "¡Operación completada exitosamente!",
-    "error": "Ocurrió un error. Por favor, inténtalo de nuevo.",
+    "success": "¡Operación completada con éxito!",
+    "error": "Ha ocurrido un error. Por favor, inténtelo de nuevo.",
     "no_data": "No hay datos disponibles"
   },
   "navigation": {
     "home": "Inicio",
     "about": "Acerca de",
     "contact": "Contacto",
-    "settings": "Configuraciones"
+    "settings": "Configuración",
+    "departments": "Departamentos",
+    "references": "Referencias",
+    "services": "Servicios"
   },
   "user": {
     "profile": "Perfil",
     "preferences": "Preferencias",
     "logout": "Cerrar Sesión",
     "login": "Iniciar Sesión"
+  },
+  "brand": {
+    "name": "Indusync"
+  },
+  "auth": {
+    "login": "Iniciar Sesión",
+    "register": "Registrarse"
+  },
+  "hero": {
+    "badge": "Equipos Industriales",
+    "title": "Su Socio para Servicios Industriales Nacionales",
+    "description": "Indusync conecta eficientemente empresas con proveedores de servicios calificados. Nuestra plataforma permite una colaboración transparente con los más altos estándares de calidad.",
+    "contact_button": "Contactar Ahora",
+    "become_provider_button": "Convertirse en Proveedor de Servicios"
+  },
+  "about": {
+    "title": "Acerca de Nosotros",
+    "description": "Indusync es su socio confiable para servicios industriales en toda España.",
+    "history": {
+      "title": "Nuestra Historia",
+      "description": "Con la visión de conectar eficientemente empresas y proveedores de servicios calificados, InduSync comenzó como una startup ambiciosa. Hoy, nuestra plataforma se ha establecido en el campo de la colaboración industrial y conecta empresas especializadas con proyectos complejos. A través de nuestra sólida red, algoritmos de coincidencia personalizados y referencias verificadas, ofrecemos soluciones adaptadas para requisitos industriales exigentes. Esto asegura que siempre encuentre los más altos estándares de calidad y asociaciones confiables."
+    },
+    "mission": {
+      "title": "Nuestra Misión",
+      "description": "Con InduSync, creamos una plataforma digital que conecta empresas y negocios artesanales en solo unos clics, ahorrando tiempo, costos y recursos internos. A través de socios verificados y procesos transparentes, permitimos proyectos eficientes y confiables, para el éxito sostenible en ambos lados."
+    }
+  },
+  "advantages": {
+    "title": "Nuestras Ventajas",
+    "description": "Descubra nuestros departamentos especializados para varios sectores industriales.",
+    "verified_providers": {
+      "title": "Plataforma para Proveedores Verificados",
+      "description": "En InduSync, descubrirá empresas especialistas cuidadosamente seleccionadas de las industrias más diversas que cumplen con nuestros estrictos criterios de calidad y cuyas referencias están verificadas. De esta manera, garantizamos excelentes resultados, completamente sin mediación directa de nuestra parte."
+    },
+    "nationwide": {
+      "title": "Presencia Nacional",
+      "description": "Benefíciese de soluciones personalizadas para su empresa, independientemente de la ubicación. Nuestra red cubre toda España y garantiza experiencia local."
+    },
+    "quality_check": {
+      "title": "Control de Calidad Estricto",
+      "description": "Confíe en nuestro proceso de verificación de múltiples etapas que solo permite proveedores de servicios de primera clase. Garantizamos asociaciones confiables y servicios del más alto nivel."
+    },
+    "digital_access": {
+      "title": "Acceso Digital",
+      "description": "Use nuestra plataforma intuitiva para acceso sin problemas a todos los proyectos. La infraestructura digital optimiza la colaboración y aumenta la eficiencia de sus procesos."
+    }
+  },
+  "services": {
+    "title": "Servicios",
+    "description": "Descubra nuestros servicios integrales para el éxito de su negocio.",
+    "serious_clients": {
+      "title": "Acceso a Clientes Serios",
+      "description": "Expanda su red con socios calificados y desbloquee nuevas oportunidades de negocio a través de contactos verificados."
+    },
+    "business_expansion": {
+      "title": "Expansión del Negocio",
+      "description": "A través de redes nacionales y acceso a proyectos en toda España que coincidan con sus competencias."
+    },
+    "optimized_processes": {
+      "title": "Procesos Optimizados",
+      "description": "Para menos esfuerzo administrativo y más tiempo para su negocio principal a través de flujos de trabajo digitalizados y gestión centralizada de proyectos."
+    },
+    "trust_based": {
+      "title": "Colaboración Basada en Confianza",
+      "description": "La excelencia y la satisfacción del cliente están en el corazón de lo que hacemos. Creamos una base para relaciones comerciales a largo plazo."
+    }
+  },
+  "cta": {
+    "title": "¿Listo para su Próximo Pedido?",
+    "description": "Regístrese ahora y encuentre profesionales calificados para sus proyectos o descubra nuevos pedidos para su negocio.",
+    "create_order": "Crear Pedido",
+    "become_provider": "Convertirse en Proveedor de Servicios"
+  },
+  "contact": {
+    "title": "Contáctanos",
+    "description": "Discutamos juntos sus requisitos y encontremos la mejor solución. Nuestro equipo está encantado de ayudarle.",
+    "headquarters": "Sede Central",
+    "address": "Calle Industrial 1\n28001 Madrid",
+    "phone": "Teléfono",
+    "phone_number": "+34 91 123 45 67",
+    "email": "Email",
+    "email_address": "info@indusync.es",
+    "send_message": "Enviar Mensaje",
+    "form": {
+      "name": "Nombre",
+      "email": "Email",
+      "message": "Mensaje",
+      "submit": "Enviar Mensaje"
+    }
+  },
+  "footer": {
+    "tagline": "Su socio para servicios industriales profesionales",
+    "copyright": "Construido con Angular & Express",
+    "about_section": {
+      "title": "Acerca de Indusync",
+      "history": "Historia de la Empresa",
+      "mission": "Nuestro Objetivo",
+      "career": "Carrera",
+      "newsletter": "Boletín"
+    },
+    "support_section": {
+      "title": "Atención al Cliente",
+      "contact": "Contacto",
+      "training": "Entrenamiento",
+      "faq": "FAQ",
+      "support": "Soporte"
+    },
+    "legal_section": {
+      "title": "Legal",
+      "privacy": "Política de Privacidad",
+      "terms": "Términos y Condiciones",
+      "imprint": "Aviso Legal",
+      "cookies": "Política de Cookies"
+    }
+  },
+  "common": {
+    "learn_more": "Saber Más"
   }
 }

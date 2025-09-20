@@ -1,28 +1,47 @@
-<div class="language-switcher">
-  <div class="current-language">
+<div class="language-switcher" [class.loading]="isLoading">
+  <button class="language-trigger" 
+          (click)="toggleDropdown()" 
+          [class.active]="dropdownOpen"
+          [attr.aria-expanded]="dropdownOpen"
+          aria-label="Language selector"
+          type="button">
     <span class="flag">{{ getCurrentLanguageFlag() }}</span>
     <span class="name">{{ getCurrentLanguageName() }}</span>
-    <span class="loading" *ngIf="isLoading">⏳</span>
+    <svg class="chevron" [class.rotated]="dropdownOpen" viewBox="0 0 20 20" fill="currentColor">
+      <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+    </svg>
+    <span class="loading-spinner" *ngIf="isLoading">
+      <svg viewBox="0 0 24 24">
+        <circle class="spinner-circle" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/>
+      </svg>
+    </span>
   </div>
 
-  <div class="language-dropdown">
-    <h3>Choose Language</h3>
-    <div class="language-options">
+  <div class="language-dropdown" 
+       [class.open]="dropdownOpen" 
+       (click)="$event.stopPropagation()"
+       (keydown)="$event.stopPropagation()"
+       role="menu">
+    <div class="dropdown-content">
       <button
         *ngFor="let language of languages"
         class="language-option"
         [class.active]="language.code === currentLanguage"
         [disabled]="isLoading"
-        (click)="switchLanguage(language.code)"
+        (click)="selectLanguage(language.code)"
       >
         <span class="flag">{{ language.flag }}</span>
         <span class="name">{{ language.name }}</span>
-        <span class="code">({{ language.code }})</span>
+        <span class="code">{{ language.code.toUpperCase() }}</span>
       </button>
     </div>
   </div>
-
-  <div class="status" *ngIf="isLoading">
-    <p>Loading translations...</p>
-  </div>
 </div>
+
+<!-- Backdrop to close dropdown -->
+<div class="dropdown-backdrop" 
+     *ngIf="dropdownOpen" 
+     (click)="closeDropdown()"
+     (keydown.escape)="closeDropdown()"
+     tabindex="-1"
+     aria-hidden="true"></div>

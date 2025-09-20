@@ -1,0 +1,341 @@
+<div class="landing-page">
+  <!-- Header -->
+  <header class="header">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <h1 class="logo">{{ translate("brand.name") }}</h1>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <div class="nav-menu desktop-menu" [class.mobile-open]="mobileMenuOpen">
+        <a href="#about" class="nav-link" (click)="closeMobileMenu()">{{
+          translate("navigation.about")
+        }}</a>
+        <a href="#departments" class="nav-link" (click)="closeMobileMenu()">{{
+          translate("navigation.departments")
+        }}</a>
+        <a href="#references" class="nav-link" (click)="closeMobileMenu()">{{
+          translate("navigation.references")
+        }}</a>
+        <a href="#services" class="nav-link" (click)="closeMobileMenu()">{{
+          translate("navigation.services")
+        }}</a>
+
+        <!-- Mobile Actions (shown only in mobile menu) -->
+        <div class="mobile-actions">
+          <app-language-switcher></app-language-switcher>
+          <button class="btn btn-outline" (click)="closeMobileMenu()">
+            {{ translate("auth.login") }}
+          </button>
+          <button class="btn btn-primary" (click)="closeMobileMenu()">
+            {{ translate("auth.register") }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Actions -->
+      <div class="nav-actions desktop-actions">
+        <app-language-switcher></app-language-switcher>
+        <button class="btn btn-outline">{{ translate("auth.login") }}</button>
+        <button class="btn btn-primary">
+          {{ translate("auth.register") }}
+        </button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        class="mobile-menu-toggle"
+        (click)="toggleMobileMenu()"
+        [class.active]="mobileMenuOpen"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu Backdrop -->
+    <div
+      class="mobile-backdrop"
+      *ngIf="mobileMenuOpen"
+      (click)="closeMobileMenu()"
+      (keydown.escape)="closeMobileMenu()"
+      tabindex="-1"
+      aria-hidden="true"
+    ></div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-icon">🏭</span>
+          <span class="badge-text">{{ translate("hero.badge") }}</span>
+        </div>
+
+        <h1 class="hero-title">
+          {{ translate("hero.title") }}
+        </h1>
+
+        <p class="hero-description">
+          {{ translate("hero.description") }}
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg">
+            {{ translate("hero.contact_button") }}
+          </button>
+          <button class="btn btn-secondary btn-lg">
+            {{ translate("hero.become_provider_button") }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2 class="section-title">{{ translate("about.title") }}</h2>
+      <p class="section-description">{{ translate("about.description") }}</p>
+
+      <div class="about-content">
+        <div class="about-story">
+          <h3>{{ translate("about.history.title") }}</h3>
+          <p>{{ translate("about.history.description") }}</p>
+        </div>
+
+        <div class="about-mission">
+          <h3>{{ translate("about.mission.title") }}</h3>
+          <p>{{ translate("about.mission.description") }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advantages Section -->
+  <section class="advantages">
+    <div class="container">
+      <h2 class="section-title">{{ translate("advantages.title") }}</h2>
+      <p class="section-description">
+        {{ translate("advantages.description") }}
+      </p>
+
+      <div class="advantages-grid">
+        <div class="advantage-card">
+          <div class="card-icon">✅</div>
+          <h3>{{ translate("advantages.verified_providers.title") }}</h3>
+          <p>{{ translate("advantages.verified_providers.description") }}</p>
+          <a href="#" class="card-link">{{ translate("common.learn_more") }}</a>
+        </div>
+
+        <div class="advantage-card">
+          <div class="card-icon">🗺️</div>
+          <h3>{{ translate("advantages.nationwide.title") }}</h3>
+          <p>{{ translate("advantages.nationwide.description") }}</p>
+          <a href="#" class="card-link">{{ translate("common.learn_more") }}</a>
+        </div>
+
+        <div class="advantage-card">
+          <div class="card-icon">🔍</div>
+          <h3>{{ translate("advantages.quality_check.title") }}</h3>
+          <p>{{ translate("advantages.quality_check.description") }}</p>
+          <a href="#" class="card-link">{{ translate("common.learn_more") }}</a>
+        </div>
+
+        <div class="advantage-card">
+          <div class="card-icon">💻</div>
+          <h3>{{ translate("advantages.digital_access.title") }}</h3>
+          <p>{{ translate("advantages.digital_access.description") }}</p>
+          <a href="#" class="card-link">{{ translate("common.learn_more") }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="container">
+      <h2 class="section-title">{{ translate("services.title") }}</h2>
+      <p class="section-description">{{ translate("services.description") }}</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>{{ translate("services.serious_clients.title") }}</h3>
+          <p>{{ translate("services.serious_clients.description") }}</p>
+        </div>
+
+        <div class="service-card">
+          <h3>{{ translate("services.business_expansion.title") }}</h3>
+          <p>{{ translate("services.business_expansion.description") }}</p>
+        </div>
+
+        <div class="service-card">
+          <h3>{{ translate("services.optimized_processes.title") }}</h3>
+          <p>{{ translate("services.optimized_processes.description") }}</p>
+        </div>
+
+        <div class="service-card">
+          <h3>{{ translate("services.trust_based.title") }}</h3>
+          <p>{{ translate("services.trust_based.description") }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container">
+      <h2>{{ translate("cta.title") }}</h2>
+      <p>{{ translate("cta.description") }}</p>
+
+      <div class="cta-actions">
+        <button class="btn btn-primary btn-lg">
+          {{ translate("cta.create_order") }}
+        </button>
+        <button class="btn btn-secondary btn-lg">
+          {{ translate("cta.become_provider") }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact">
+    <div class="container">
+      <h2 class="section-title">{{ translate("contact.title") }}</h2>
+      <p class="section-description">{{ translate("contact.description") }}</p>
+
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-item">
+            <h4>{{ translate("contact.headquarters") }}</h4>
+            <p>{{ translate("contact.address") }}</p>
+          </div>
+
+          <div class="contact-item">
+            <h4>{{ translate("contact.phone") }}</h4>
+            <p>{{ translate("contact.phone_number") }}</p>
+          </div>
+
+          <div class="contact-item">
+            <h4>{{ translate("contact.email") }}</h4>
+            <p>{{ translate("contact.email_address") }}</p>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h4>{{ translate("contact.send_message") }}</h4>
+          <form (submit)="onContactSubmit($event)">
+            <input
+              type="text"
+              class="form-input"
+              [placeholder]="translate('contact.form.name')"
+              required
+            />
+            <input
+              type="email"
+              class="form-input"
+              [placeholder]="translate('contact.form.email')"
+              required
+            />
+            <textarea
+              class="form-textarea"
+              [placeholder]="translate('contact.form.message')"
+              rows="5"
+              required
+            ></textarea>
+            <button type="submit" class="btn btn-primary">
+              {{ translate("contact.form.submit") }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>{{ translate("brand.name") }}</h3>
+          <p>{{ translate("footer.tagline") }}</p>
+        </div>
+
+        <div class="footer-sections">
+          <div class="footer-section">
+            <h4>{{ translate("footer.about_section.title") }}</h4>
+            <ul>
+              <li>
+                <a href="#">{{ translate("footer.about_section.history") }}</a>
+              </li>
+              <li>
+                <a href="#">{{ translate("footer.about_section.mission") }}</a>
+              </li>
+              <li>
+                <a href="#">{{ translate("footer.about_section.career") }}</a>
+              </li>
+              <li>
+                <a href="#">{{
+                  translate("footer.about_section.newsletter")
+                }}</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>{{ translate("footer.support_section.title") }}</h4>
+            <ul>
+              <li>
+                <a href="#">{{
+                  translate("footer.support_section.contact")
+                }}</a>
+              </li>
+              <li>
+                <a href="#">{{
+                  translate("footer.support_section.training")
+                }}</a>
+              </li>
+              <li>
+                <a href="#">{{ translate("footer.support_section.faq") }}</a>
+              </li>
+              <li>
+                <a href="#">{{
+                  translate("footer.support_section.support")
+                }}</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>{{ translate("footer.legal_section.title") }}</h4>
+            <ul>
+              <li>
+                <a href="#">{{ translate("footer.legal_section.privacy") }}</a>
+              </li>
+              <li>
+                <a href="#">{{ translate("footer.legal_section.terms") }}</a>
+              </li>
+              <li>
+                <a href="#">{{ translate("footer.legal_section.imprint") }}</a>
+              </li>
+              <li>
+                <a href="#">{{ translate("footer.legal_section.cookies") }}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2024 {{ translate("brand.name") }} -
+          {{ translate("footer.copyright") }}
+        </p>
+      </div>
+    </div>
+  </footer>
+</div>

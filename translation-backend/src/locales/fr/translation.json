@@ -1,36 +1,156 @@
 {
-  "welcome": "Bienvenue à notre Démo de Traduction",
-  "description": "Ceci est une preuve de concept démontrant comment Clockify gère la traduction linguistique du backend au frontend.",
+  "welcome": "Bienvenue dans notre Démo de Traduction",
+  "description": "Il s'agit d'une preuve de concept démontrant comment Clockify gère la traduction des langues du backend au frontend.",
   "features": {
     "title": "Fonctionnalités",
     "dynamic_translation": "Traduction Dynamique",
     "language_switching": "Changement de Langue",
     "rest_api": "Intégration API REST",
-    "real_time": "Mises à jour en Temps Réel"
+    "real_time": "Mises à Jour en Temps Réel"
   },
   "buttons": {
     "switch_language": "Changer de Langue",
     "translate_text": "Traduire le Texte",
     "refresh": "Actualiser",
-    "save": "Sauvegarder",
+    "save": "Enregistrer",
     "cancel": "Annuler"
   },
   "messages": {
     "loading": "Chargement...",
     "success": "Opération terminée avec succès !",
-    "error": "Une erreur s'est produite. Veuillez réessayer.",
+    "error": "Une erreur est survenue. Veuillez réessayer.",
     "no_data": "Aucune donnée disponible"
   },
   "navigation": {
     "home": "Accueil",
-    "about": "À propos",
+    "about": "À Propos",
     "contact": "Contact",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "departments": "Départements",
+    "references": "Références",
+    "services": "Services"
   },
   "user": {
     "profile": "Profil",
     "preferences": "Préférences",
     "logout": "Déconnexion",
     "login": "Connexion"
+  },
+  "brand": {
+    "name": "Indusync"
+  },
+  "auth": {
+    "login": "Connexion",
+    "register": "S'inscrire"
+  },
+  "hero": {
+    "badge": "Équipement Industriel",
+    "title": "Votre Partenaire pour les Services Industriels Nationaux",
+    "description": "Indusync connecte efficacement les entreprises avec des fournisseurs de services qualifiés. Notre plateforme permet une collaboration transparente avec les plus hauts standards de qualité.",
+    "contact_button": "Nous Contacter Maintenant",
+    "become_provider_button": "Devenir Fournisseur de Services"
+  },
+  "about": {
+    "title": "À Propos de Nous",
+    "description": "Indusync est votre partenaire fiable pour les services industriels dans toute la France.",
+    "history": {
+      "title": "Notre Histoire",
+      "description": "Avec la vision de connecter efficacement les entreprises et les fournisseurs de services qualifiés, InduSync a commencé comme une startup ambitieuse. Aujourd'hui, notre plateforme s'est établie dans le domaine de la collaboration industrielle et connecte les entreprises spécialisées avec des projets complexes. Grâce à notre réseau solide, nos algorithmes de correspondance personnalisés et nos références vérifiées, nous offrons des solutions sur mesure pour des exigences industrielles exigeantes. Cela garantit que vous trouvez toujours les plus hauts standards de qualité et des partenariats fiables."
+    },
+    "mission": {
+      "title": "Notre Mission",
+      "description": "Avec InduSync, nous créons une plateforme numérique qui connecte les entreprises et les entreprises artisanales en quelques clics, économisant du temps, des coûts et des ressources internes. Grâce à des partenaires vérifiés et des processus transparents, nous permettons des projets efficaces et fiables – pour un succès durable des deux côtés."
+    }
+  },
+  "advantages": {
+    "title": "Nos Avantages",
+    "description": "Découvrez nos départements spécialisés pour divers secteurs industriels.",
+    "verified_providers": {
+      "title": "Plateforme pour Fournisseurs Vérifiés",
+      "description": "Chez InduSync, vous découvrirez des entreprises spécialisées soigneusement sélectionnées des industries les plus diverses qui répondent à nos critères de qualité stricts et dont les références sont vérifiées. De cette façon, nous garantissons d'excellents résultats – complètement sans médiation directe de notre part."
+    },
+    "nationwide": {
+      "title": "Présence Nationale",
+      "description": "Bénéficiez de solutions personnalisées pour votre entreprise – quel que soit l'emplacement. Notre réseau couvre toute la France et garantit une expertise locale."
+    },
+    "quality_check": {
+      "title": "Contrôle Qualité Strict",
+      "description": "Faites confiance à notre processus de vérification à plusieurs étapes qui ne permet que des fournisseurs de services de première classe. Nous garantissons des partenariats fiables et des services au plus haut niveau."
+    },
+    "digital_access": {
+      "title": "Accès Numérique",
+      "description": "Utilisez notre plateforme intuitive pour un accès transparent à tous les projets. L'infrastructure numérique optimise la collaboration et augmente l'efficacité de vos processus."
+    }
+  },
+  "services": {
+    "title": "Services",
+    "description": "Découvrez nos services complets pour le succès de votre entreprise.",
+    "serious_clients": {
+      "title": "Accès à des Clients Sérieux",
+      "description": "Élargissez votre réseau avec des partenaires qualifiés et débloquez de nouvelles opportunités commerciales grâce à des contacts vérifiés."
+    },
+    "business_expansion": {
+      "title": "Expansion des Affaires",
+      "description": "Grâce au réseautage national et à l'accès aux projets dans toute la France qui correspondent à vos compétences."
+    },
+    "optimized_processes": {
+      "title": "Processus Optimisés",
+      "description": "Pour moins d'effort administratif et plus de temps pour votre activité principale grâce aux flux de travail numérisés et à la gestion centralisée des projets."
+    },
+    "trust_based": {
+      "title": "Collaboration Basée sur la Confiance",
+      "description": "L'excellence et la satisfaction client sont au cœur de ce que nous faisons. Nous créons une base pour des relations commerciales à long terme."
+    }
+  },
+  "cta": {
+    "title": "Prêt pour Votre Prochaine Commande ?",
+    "description": "Inscrivez-vous maintenant et trouvez des professionnels qualifiés pour vos projets ou découvrez de nouvelles commandes pour votre entreprise.",
+    "create_order": "Créer une Commande",
+    "become_provider": "Devenir Fournisseur de Services"
+  },
+  "contact": {
+    "title": "Contactez-nous",
+    "description": "Discutons ensemble de vos exigences et trouvons la meilleure solution. Notre équipe est ravie de vous aider.",
+    "headquarters": "Siège Social",
+    "address": "Rue Industrielle 1\n75001 Paris",
+    "phone": "Téléphone",
+    "phone_number": "+33 1 23 45 67 89",
+    "email": "Email",
+    "email_address": "info@indusync.fr",
+    "send_message": "Envoyer un Message",
+    "form": {
+      "name": "Nom",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Envoyer le Message"
+    }
+  },
+  "footer": {
+    "tagline": "Votre partenaire pour des services industriels professionnels",
+    "copyright": "Construit avec Angular & Express",
+    "about_section": {
+      "title": "À Propos d'Indusync",
+      "history": "Histoire de l'Entreprise",
+      "mission": "Notre Objectif",
+      "career": "Carrière",
+      "newsletter": "Newsletter"
+    },
+    "support_section": {
+      "title": "Service Client",
+      "contact": "Contact",
+      "training": "Formation",
+      "faq": "FAQ",
+      "support": "Support"
+    },
+    "legal_section": {
+      "title": "Légal",
+      "privacy": "Politique de Confidentialité",
+      "terms": "Conditions Générales",
+      "imprint": "Mentions Légales",
+      "cookies": "Politique des Cookies"
+    }
+  },
+  "common": {
+    "learn_more": "En Savoir Plus"
   }
 }

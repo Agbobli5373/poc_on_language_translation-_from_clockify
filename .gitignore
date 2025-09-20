@@ -9,3 +9,5 @@ translation-frontend/locales
 translation-backend/data
 translation-backend/package-lock.json
 translation-frontend/package-lock.json
+.env
+.playwright-mcp
