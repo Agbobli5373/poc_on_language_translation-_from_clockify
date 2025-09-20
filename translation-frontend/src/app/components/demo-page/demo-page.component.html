@@ -1,0 +1,137 @@
+<div class="demo-page">
+  <!-- Loading indicator -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="loading-content">
+      <div class="spinner"></div>
+      <p>{{ t("messages.loading") || "Loading translations..." }}</p>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="demo-content" [class.loading]="isLoading">
+    <!-- Header section -->
+    <section class="header-section">
+      <h1 class="main-title">{{ t("welcome") }}</h1>
+      <p class="description">{{ t("description") }}</p>
+      <div class="language-info">
+        <span class="current-lang"
+          >Current Language:
+          <strong>{{ currentLanguage.toUpperCase() }}</strong></span
+        >
+      </div>
+    </section>
+
+    <!-- Features section -->
+    <section class="features-section">
+      <h2>{{ t("features.title") }}</h2>
+      <div class="features-grid">
+        <div
+          class="feature-card"
+          *ngFor="let key of objectKeys(getNestedTranslation('features'))"
+        >
+          <div class="feature-icon">🌍</div>
+          <h3>{{ t("features." + key) }}</h3>
+          <small>Key: features.{{ key }}</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive buttons section -->
+    <section class="buttons-section">
+      <h2>{{ t("buttons.switch_language") || "Interactive Buttons" }}</h2>
+      <div class="button-grid">
+        <button
+          class="demo-btn primary"
+          (click)="demonstrateBatchTranslation()"
+        >
+          {{ t("buttons.translate_text") }}
+        </button>
+        <button class="demo-btn secondary" (click)="loadDemoData()">
+          {{ t("buttons.refresh") }}
+        </button>
+        <button class="demo-btn success">
+          {{ t("buttons.save") }}
+        </button>
+        <button class="demo-btn cancel">
+          {{ t("buttons.cancel") }}
+        </button>
+      </div>
+    </section>
+
+    <!-- Navigation section -->
+    <section class="navigation-section">
+      <h2>{{ t("navigation.home") || "Navigation" }}</h2>
+      <nav class="demo-nav">
+        <a href="#" class="nav-link">{{ t("navigation.home") }}</a>
+        <a href="#" class="nav-link">{{ t("navigation.about") }}</a>
+        <a href="#" class="nav-link">{{ t("navigation.contact") }}</a>
+        <a href="#" class="nav-link">{{ t("navigation.settings") }}</a>
+      </nav>
+    </section>
+
+    <!-- User section -->
+    <section class="user-section">
+      <h2>{{ t("user.profile") || "User" }}</h2>
+      <div class="user-actions">
+        <button class="user-btn">{{ t("user.profile") }}</button>
+        <button class="user-btn">{{ t("user.preferences") }}</button>
+        <button class="user-btn logout">{{ t("user.logout") }}</button>
+      </div>
+    </section>
+
+    <!-- Messages section -->
+    <section class="messages-section">
+      <h2>{{ t("messages.loading") || "Messages" }}</h2>
+      <div class="message-examples">
+        <div class="message success">
+          <span class="icon">✅</span>
+          {{ t("messages.success") }}
+        </div>
+        <div class="message error">
+          <span class="icon">❌</span>
+          {{ t("messages.error") }}
+        </div>
+        <div class="message info">
+          <span class="icon">ℹ️</span>
+          {{ t("messages.no_data") }}
+        </div>
+      </div>
+    </section>
+
+    <!-- Backend demo data -->
+    <section class="backend-data-section" *ngIf="demoData.message">
+      <h2>Backend Demo Data</h2>
+      <div class="backend-data">
+        <div class="data-item">
+          <strong>Message from backend:</strong> {{ demoData.message }}
+        </div>
+        <div class="data-item">
+          <strong>Description:</strong> {{ demoData.description }}
+        </div>
+        <div class="data-item">
+          <strong>Detected Language:</strong> {{ demoData.currentLanguage }}
+        </div>
+        <div class="data-item">
+          <strong>Language Detection Method:</strong>
+          {{ demoData.detectedFrom }}
+        </div>
+        <div class="data-item" *ngIf="demoData.timestamp">
+          <strong>Timestamp:</strong> {{ demoData.timestamp }}
+        </div>
+      </div>
+    </section>
+
+    <!-- Translation debugging -->
+    <section class="debug-section">
+      <h2>Translation Debug Info</h2>
+      <details class="debug-details">
+        <summary>View Translation Data</summary>
+        <pre class="debug-content">{{ translations | json }}</pre>
+      </details>
+      <details class="debug-details">
+        <summary>View Demo Data</summary>
+        <pre class="debug-content">{{ demoData | json }}</pre>
+      </details>
+    </section>
+  </div>
+</div>

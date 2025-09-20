@@ -1,0 +1,36 @@
+{
+  "welcome": "Willkommen zu unserer Übersetzungs-Demo",
+  "description": "Dies ist ein Machbarkeitsnachweis, der demonstriert, wie Clockify Sprachübersetzungen vom Backend zum Frontend handhabt.",
+  "features": {
+    "title": "Funktionen",
+    "dynamic_translation": "Dynamische Übersetzung",
+    "language_switching": "Sprachwechsel",
+    "rest_api": "REST API Integration",
+    "real_time": "Echtzeitaktualisierungen"
+  },
+  "buttons": {
+    "switch_language": "Sprache Wechseln",
+    "translate_text": "Text Übersetzen",
+    "refresh": "Aktualisieren",
+    "save": "Speichern",
+    "cancel": "Abbrechen"
+  },
+  "messages": {
+    "loading": "Wird geladen...",
+    "success": "Vorgang erfolgreich abgeschlossen!",
+    "error": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+    "no_data": "Keine Daten verfügbar"
+  },
+  "navigation": {
+    "home": "Startseite",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "settings": "Einstellungen"
+  },
+  "user": {
+    "profile": "Profil",
+    "preferences": "Einstellungen",
+    "logout": "Abmelden",
+    "login": "Anmelden"
+  }
+}

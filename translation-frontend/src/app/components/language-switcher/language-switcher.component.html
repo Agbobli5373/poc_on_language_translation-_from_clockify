@@ -1,0 +1,28 @@
+<div class="language-switcher">
+  <div class="current-language">
+    <span class="flag">{{ getCurrentLanguageFlag() }}</span>
+    <span class="name">{{ getCurrentLanguageName() }}</span>
+    <span class="loading" *ngIf="isLoading">⏳</span>
+  </div>
+
+  <div class="language-dropdown">
+    <h3>Choose Language</h3>
+    <div class="language-options">
+      <button
+        *ngFor="let language of languages"
+        class="language-option"
+        [class.active]="language.code === currentLanguage"
+        [disabled]="isLoading"
+        (click)="switchLanguage(language.code)"
+      >
+        <span class="flag">{{ language.flag }}</span>
+        <span class="name">{{ language.name }}</span>
+        <span class="code">({{ language.code }})</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="status" *ngIf="isLoading">
+    <p>Loading translations...</p>
+  </div>
+</div>

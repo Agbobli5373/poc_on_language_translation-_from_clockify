@@ -1,0 +1,36 @@
+{
+  "welcome": "Bienvenido a nuestra Demo de Traducción",
+  "description": "Esta es una prueba de concepto que demuestra cómo Clockify maneja la traducción de idiomas desde el backend al frontend.",
+  "features": {
+    "title": "Características",
+    "dynamic_translation": "Traducción Dinámica",
+    "language_switching": "Cambio de Idioma",
+    "rest_api": "Integración REST API",
+    "real_time": "Actualizaciones en Tiempo Real"
+  },
+  "buttons": {
+    "switch_language": "Cambiar Idioma",
+    "translate_text": "Traducir Texto",
+    "refresh": "Actualizar",
+    "save": "Guardar",
+    "cancel": "Cancelar"
+  },
+  "messages": {
+    "loading": "Cargando...",
+    "success": "¡Operación completada exitosamente!",
+    "error": "Ocurrió un error. Por favor, inténtalo de nuevo.",
+    "no_data": "No hay datos disponibles"
+  },
+  "navigation": {
+    "home": "Inicio",
+    "about": "Acerca de",
+    "contact": "Contacto",
+    "settings": "Configuraciones"
+  },
+  "user": {
+    "profile": "Perfil",
+    "preferences": "Preferencias",
+    "logout": "Cerrar Sesión",
+    "login": "Iniciar Sesión"
+  }
+}

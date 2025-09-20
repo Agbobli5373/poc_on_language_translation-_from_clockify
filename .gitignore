@@ -1,0 +1,10 @@
+translation-backend/node_modules
+translation-frontend/node_modules
+translation-backend/dist
+translation-frontend/dist
+translation-backend/logs
+translation-frontend/logs
+translation-backend/locales
+translation-frontend/locales
+translation-backend/package-lock.json
+translation-frontend/package-lock.json

@@ -1,0 +1,36 @@
+{
+  "welcome": "Welcome to our Translation Demo",
+  "description": "This is a proof of concept demonstrating how Clockify handles language translation from backend to frontend.",
+  "features": {
+    "title": "Features",
+    "dynamic_translation": "Dynamic Translation",
+    "language_switching": "Language Switching",
+    "rest_api": "REST API Integration",
+    "real_time": "Real-time Updates"
+  },
+  "buttons": {
+    "switch_language": "Switch Language",
+    "translate_text": "Translate Text",
+    "refresh": "Refresh",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "messages": {
+    "loading": "Loading...",
+    "success": "Operation completed successfully!",
+    "error": "An error occurred. Please try again.",
+    "no_data": "No data available"
+  },
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "settings": "Settings"
+  },
+  "user": {
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "logout": "Logout",
+    "login": "Login"
+  }
+}

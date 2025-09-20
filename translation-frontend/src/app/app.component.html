@@ -1,0 +1,28 @@
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-content">
+      <h1 class="app-title">{{ title }}</h1>
+      <p class="app-subtitle">
+        A demonstration of backend-to-frontend language translation similar to
+        Clockify
+      </p>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Language Switcher -->
+    <app-language-switcher></app-language-switcher>
+
+    <!-- Demo Content -->
+    <app-demo-page></app-demo-page>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      &copy; 2024 Translation POC - Built with Angular
+      {{ getAngularVersion() }} & Express
+    </p>
+  </footer>
+</div>
+
+<router-outlet></router-outlet>
