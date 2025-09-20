@@ -8,8 +8,10 @@ import path from 'path';
 
 // Import services and middleware
 import { i18nService } from './services/i18nService';
+import { databaseService } from './services/databaseService';
 import { languageMiddleware, requireValidLanguage } from './middleware/languageMiddleware';
 import translationRoutes from './routes/translationRoutes';
+import translationManagementRoutes from './routes/translationManagementRoutes';
 
 // Load environment variables
 dotenv.config();
@@ -81,6 +83,15 @@ app.get('/api', (req, res) => {
                 'POST /api/translations/:language/batch': 'Translate multiple keys at once',
                 'GET /api/translations/meta/languages': 'Get supported languages metadata'
             },
+            management: {
+                'POST /api/translations/manage': 'Create or update a translation',
+                'PUT /api/translations/manage/batch': 'Update multiple translations at once',
+                'DELETE /api/translations/manage/:language/:key': 'Delete a translation',
+                'GET /api/translations/manage/all': 'Get all translations with metadata',
+                'GET /api/translations/manage/export/:language': 'Export translations as JSON',
+                'POST /api/translations/manage/import/:language': 'Import translations from JSON',
+                'POST /api/translations/manage/refresh-cache': 'Refresh translation cache'
+            },
             health: 'GET /health',
             info: 'GET /api'
         },
@@ -96,6 +107,9 @@ app.get('/api', (req, res) => {
 
 // Translation API routes
 app.use('/api/translations', requireValidLanguage, translationRoutes);
+
+// Translation Management API routes (CRUD operations)
+app.use('/api/translations/manage', translationManagementRoutes);
 
 // Demo endpoint that shows translation in action
 app.get('/api/demo', (req, res) => {
@@ -129,7 +143,13 @@ app.use((error: any, req: express.Request, res: express.Response, next: express.
 app.use((req, res) => {
     res.status(404).json({
         error: 'Endpoint not found',
-        availableEndpoints: ['/health', '/api', '/api/translations/:language', '/api/demo'],
+        availableEndpoints: [
+            '/health',
+            '/api',
+            '/api/translations/:language',
+            '/api/translations/manage/*',
+            '/api/demo'
+        ],
         success: false
     });
 });

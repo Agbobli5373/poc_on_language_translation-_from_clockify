@@ -6,5 +6,6 @@ translation-backend/logs
 translation-frontend/logs
 translation-backend/locales
 translation-frontend/locales
+translation-backend/data
 translation-backend/package-lock.json
 translation-frontend/package-lock.json
