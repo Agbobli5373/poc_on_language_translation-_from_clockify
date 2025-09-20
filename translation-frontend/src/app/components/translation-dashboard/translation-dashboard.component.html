@@ -1,0 +1,310 @@
+<div class="dashboard">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1 class="dashboard-title">
+        <span class="title-icon">🌐</span>
+        Translation Management System
+      </h1>
+      <p class="dashboard-subtitle">Manage translations across all languages</p>
+    </div>
+
+    <div class="header-actions">
+      <button
+        class="btn btn-outline"
+        (click)="refreshCache()"
+        [disabled]="isLoading"
+        title="Refresh translation cache"
+      >
+        <span class="btn-icon">🔄</span>
+        Refresh Cache
+      </button>
+
+      <button
+        class="btn btn-primary"
+        (click)="openAddModal()"
+        [disabled]="isLoading"
+      >
+        <span class="btn-icon">➕</span>
+        Add Translation
+      </button>
+    </div>
+  </header>
+
+  <!-- Filters and Search -->
+  <section class="dashboard-filters">
+    <div class="filter-row">
+      <!-- Search -->
+      <div class="search-box">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search translations..."
+          [(ngModel)]="searchQuery"
+          (input)="onSearchChange()"
+          [disabled]="isLoading"
+        />
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <!-- Language Filter -->
+      <div class="filter-group">
+        <label class="filter-label" for="languageFilter">Language:</label>
+        <select
+          id="languageFilter"
+          class="filter-select"
+          [(ngModel)]="selectedLanguage"
+          (change)="onLanguageChange()"
+          [disabled]="isLoading"
+        >
+          <option value="">All Languages</option>
+          <option *ngFor="let lang of supportedLanguages" [value]="lang">
+            {{ getLanguageName(lang) }} ({{ lang.toUpperCase() }})
+          </option>
+        </select>
+      </div>
+
+      <!-- Results Info -->
+      <div class="results-info">
+        <span *ngIf="translations.length > 0">
+          Showing {{ translations.length }} of
+          {{ totalTranslations }} translations
+        </span>
+        <span *ngIf="translations.length === 0 && !isLoading">
+          No translations found
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>{{ loadingMessage }}</p>
+  </div>
+
+  <!-- Basic Translations Table -->
+  <section class="translations-table" *ngIf="!isLoading">
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Language</th>
+            <th>Key</th>
+            <th>Value</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let translation of translations">
+            <td>
+              <span class="language-badge">
+                {{ getLanguageFlag(translation.language) }}
+                {{ getLanguageName(translation.language) }}
+              </span>
+            </td>
+            <td>
+              <code class="translation-key">{{ translation.key }}</code>
+            </td>
+            <td>
+              <div class="translation-value">{{ translation.value }}</div>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button
+                  class="btn-icon-small edit"
+                  (click)="editTranslation(translation)"
+                  title="Edit translation"
+                >
+                  ✏️
+                </button>
+                <button
+                  class="btn-icon-small delete"
+                  (click)="deleteTranslation(translation)"
+                  title="Delete translation"
+                >
+                  🗑️
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="translations.length === 0 && !isLoading">
+        <div class="empty-icon">📝</div>
+        <h3>No translations found</h3>
+        <p>Start by adding your first translation</p>
+        <button class="btn btn-primary" (click)="openAddModal()">
+          Add First Translation
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add/Edit Modal -->
+  <div
+    class="modal-overlay"
+    *ngIf="showModal"
+    (click)="closeModal()"
+    (keydown.escape)="closeModal()"
+    tabindex="-1"
+  >
+    <div
+      class="modal"
+      (click)="$event.stopPropagation()"
+      (keydown)="$event.stopPropagation()"
+      role="dialog"
+      [attr.aria-labelledby]="'modal-title'"
+      aria-modal="true"
+    >
+      <div class="modal-header">
+        <h3 id="modal-title">
+          {{ editingTranslation ? "Edit" : "Add" }} Translation
+        </h3>
+        <button
+          class="modal-close"
+          (click)="closeModal()"
+          aria-label="Close modal"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form #translationForm="ngForm" (ngSubmit)="saveTranslation()">
+          <div class="form-group">
+            <label class="form-label" for="modal-language">Language *</label>
+            <select
+              id="modal-language"
+              class="form-control"
+              [(ngModel)]="currentTranslation.language"
+              name="language"
+              required
+              [disabled]="!!editingTranslation"
+            >
+              <option value="">Select Language</option>
+              <option *ngFor="let lang of supportedLanguages" [value]="lang">
+                {{ getLanguageName(lang) }} ({{ lang.toUpperCase() }})
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="modal-key">Key *</label>
+            <input
+              id="modal-key"
+              type="text"
+              class="form-control"
+              [(ngModel)]="currentTranslation.key"
+              name="key"
+              required
+              placeholder="e.g., common.welcome"
+              [disabled]="!!editingTranslation"
+            />
+            <small class="form-help">Use dot notation for nested keys</small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="modal-value">Value *</label>
+            <textarea
+              id="modal-value"
+              class="form-control textarea"
+              [(ngModel)]="currentTranslation.value"
+              name="value"
+              required
+              placeholder="Enter translation text..."
+              rows="3"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="modal-namespace">Namespace</label>
+            <input
+              id="modal-namespace"
+              type="text"
+              class="form-control"
+              [(ngModel)]="currentTranslation.namespace"
+              name="namespace"
+              placeholder="translation"
+            />
+            <small class="form-help">Optional. Defaults to 'translation'</small>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn btn-outline"
+              (click)="closeModal()"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="!translationForm.valid || isSaving"
+            >
+              {{
+                isSaving ? "Saving..." : editingTranslation ? "Update" : "Add"
+              }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div
+    class="modal-overlay"
+    *ngIf="showConfirmModal"
+    (click)="closeConfirmModal()"
+    (keydown.escape)="closeConfirmModal()"
+    tabindex="-1"
+  >
+    <div
+      class="modal confirm-modal"
+      (click)="$event.stopPropagation()"
+      (keydown)="$event.stopPropagation()"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal-header">
+        <h3>{{ confirmTitle }}</h3>
+      </div>
+
+      <div class="modal-body">
+        <p>{{ confirmMessage }}</p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" (click)="closeConfirmModal()">
+          Cancel
+        </button>
+        <button
+          class="btn btn-danger"
+          (click)="confirmAction()"
+          [disabled]="isConfirming"
+        >
+          {{ isConfirming ? "Processing..." : "Confirm" }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container">
+    <div
+      *ngFor="let toast of toasts; trackBy: trackByToast"
+      class="toast"
+      [class]="'toast-' + toast.type"
+    >
+      <div class="toast-content">
+        <span class="toast-icon">{{ getToastIcon(toast.type) }}</span>
+        <span class="toast-message">{{ toast.message }}</span>
+      </div>
+      <button class="toast-close" (click)="removeToast(toast)">×</button>
+    </div>
+  </div>
+</div>

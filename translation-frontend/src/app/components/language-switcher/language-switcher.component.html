@@ -15,7 +15,7 @@
         <circle class="spinner-circle" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/>
       </svg>
     </span>
-  </div>
+  </button>
 
   <div class="language-dropdown" 
        [class.open]="dropdownOpen" 
@@ -36,12 +36,12 @@
       </button>
     </div>
   </div>
-</div>
 
-<!-- Backdrop to close dropdown -->
-<div class="dropdown-backdrop" 
-     *ngIf="dropdownOpen" 
-     (click)="closeDropdown()"
-     (keydown.escape)="closeDropdown()"
-     tabindex="-1"
-     aria-hidden="true"></div>
+  <!-- Backdrop to close dropdown -->
+  <div class="dropdown-backdrop" 
+       *ngIf="dropdownOpen" 
+       (click)="closeDropdown()"
+       (keydown.escape)="closeDropdown()"
+       tabindex="-1"
+       aria-hidden="true"></div>
+</div>

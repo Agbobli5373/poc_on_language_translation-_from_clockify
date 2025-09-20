@@ -119,7 +119,8 @@ router.put('/batch', async (req: Request, res: Response) => {
  */
 router.delete('/:language/*key', async (req: Request, res: Response) => {
     try {
-        const { language, key } = req.params;
+        const { language } = req.params;
+        const key = req.params[0]; // Wildcard parameter is stored in params[0]
         const { namespace = 'translation' } = req.query;
 
         // Validate language
@@ -170,11 +171,16 @@ router.delete('/:language/*key', async (req: Request, res: Response) => {
  * GET /api/translations/manage/all
  */
 router.get('/all', async (req: Request, res: Response) => {
+    console.log('📋 GET /api/translations/manage/all - Request received');
+    console.log('Query params:', req.query);
+
     try {
         const { language, search, limit = 100, offset = 0 } = req.query;
 
         // Get all translations from database
+        console.log('🔍 Fetching all translations from database...');
         const allTranslations = await databaseService.getAllTranslations();
+        console.log(`✅ Found ${allTranslations.length} translations in database`);
 
         let filteredTranslations = allTranslations;
 
@@ -223,10 +229,17 @@ router.get('/all', async (req: Request, res: Response) => {
         });
 
     } catch (error) {
-        console.error('Error getting all translations:', error);
+        console.error('❌ Error getting all translations:', error);
+        console.error('Error details:', {
+            name: error instanceof Error ? error.name : 'Unknown',
+            message: error instanceof Error ? error.message : String(error),
+            stack: error instanceof Error ? error.stack : undefined
+        });
+
         res.status(500).json({
             error: 'Internal server error',
-            success: false
+            success: false,
+            details: process.env.NODE_ENV !== 'production' ? (error instanceof Error ? error.message : String(error)) : undefined
         });
     }
 });

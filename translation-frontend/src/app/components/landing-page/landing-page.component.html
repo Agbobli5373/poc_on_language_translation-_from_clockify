@@ -20,6 +20,14 @@
         <a href="#services" class="nav-link" (click)="closeMobileMenu()">{{
           translate("navigation.services")
         }}</a>
+        <a
+          routerLink="/dashboard"
+          class="nav-link nav-link-special"
+          (click)="closeMobileMenu()"
+        >
+          <span class="nav-icon">🌐</span>
+          CMS Dashboard
+        </a>
 
         <!-- Mobile Actions (shown only in mobile menu) -->
         <div class="mobile-actions">

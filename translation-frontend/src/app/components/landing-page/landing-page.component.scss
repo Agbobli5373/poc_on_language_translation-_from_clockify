@@ -163,6 +163,9 @@
   position: relative;
   transition: all 0.2s ease;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 
   &:hover {
     color: #2563eb;
@@ -178,6 +181,25 @@
     color: #2563eb;
     background-color: rgba(37, 99, 235, 0.1);
     font-weight: 600;
+  }
+
+  // Special styling for dashboard link
+  &.nav-link-special {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
+
+    &:hover {
+      background: linear-gradient(135deg, #5a67d8 0%, #6c5b7b 100%);
+      color: white;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+    }
+
+    .nav-icon {
+      font-size: 1rem;
+    }
   }
 
   @media (max-width: 768px) {

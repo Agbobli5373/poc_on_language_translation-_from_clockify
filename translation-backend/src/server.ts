@@ -34,14 +34,17 @@ app.use(cors({
     exposedHeaders: ['Content-Language', 'Cache-Control', 'ETag', 'Last-Modified']
 }));
 
-// Rate limiting
+// Rate limiting - more lenient for development
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 1000, // Limit each IP to 1000 requests per windowMs
+    max: process.env.NODE_ENV === 'production' ? 1000 : 10000, // Much higher limit for development
     message: {
         error: 'Too many requests from this IP, please try again later.',
-        retryAfter: '15 minutes'
-    }
+        retryAfter: '15 minutes',
+        success: false
+    },
+    standardHeaders: true, // Return rate limit info in the `RateLimit-*` headers
+    legacyHeaders: false, // Disable the `X-RateLimit-*` headers
 });
 app.use('/api/', limiter);
 
@@ -105,11 +108,11 @@ app.get('/api', (req, res) => {
     });
 });
 
-// Translation API routes
-app.use('/api/translations', requireValidLanguage, translationRoutes);
-
-// Translation Management API routes (CRUD operations)
+// Translation Management API routes (CRUD operations) - Must come first to avoid middleware conflicts
 app.use('/api/translations/manage', translationManagementRoutes);
+
+// Translation API routes (with language validation middleware)
+app.use('/api/translations', requireValidLanguage, translationRoutes);
 
 // Demo endpoint that shows translation in action
 app.get('/api/demo', (req, res) => {
