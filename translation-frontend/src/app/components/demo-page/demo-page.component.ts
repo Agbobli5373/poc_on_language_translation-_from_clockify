@@ -1,12 +1,13 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslationService, Translation } from '../../services/translation.service';
+import { CacheDemoComponent } from '../cache-demo/cache-demo.component';
 import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-demo-page',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, CacheDemoComponent],
   templateUrl: './demo-page.component.html',
   styleUrl: './demo-page.component.scss'
 })

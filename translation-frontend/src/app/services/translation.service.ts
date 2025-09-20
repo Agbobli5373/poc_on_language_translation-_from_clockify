@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, BehaviorSubject, catchError, of, tap, map } from 'rxjs';
+import { HttpClient, HttpHeaders, HttpContext, HttpContextToken } from '@angular/common/http';
+import { Observable, BehaviorSubject, catchError, of, tap, map, from } from 'rxjs';
 
 export interface Translation {
   [key: string]: string | Translation;
@@ -19,6 +19,18 @@ export interface LanguageInfo {
   success: boolean;
 }
 
+export interface CacheEntry {
+  data: any;
+  timestamp: number;
+  etag?: string;
+  expiresAt: number;
+}
+
+export interface CacheConfig {
+  maxAge: number; // in milliseconds
+  staleWhileRevalidate: number; // in milliseconds
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -27,6 +39,15 @@ export class TranslationService {
   private currentLanguageSubject = new BehaviorSubject<string>('en');
   private translationsSubject = new BehaviorSubject<Translation>({});
   private loadingSubject = new BehaviorSubject<boolean>(false);
+
+  // Cache configuration
+  private readonly cacheConfig: CacheConfig = {
+    maxAge: 60 * 60 * 1000, // 1 hour
+    staleWhileRevalidate: 24 * 60 * 60 * 1000 // 24 hours
+  };
+
+  // In-memory cache
+  private cache = new Map<string, CacheEntry>();
 
   // Public observables
   public currentLanguage$ = this.currentLanguageSubject.asObservable();
@@ -78,24 +99,77 @@ export class TranslationService {
   }
 
   /**
-   * Load translations for a specific language from backend
+   * Load translations for a specific language from backend with caching
    */
   loadTranslations(language: string): Observable<Translation> {
+    const cacheKey = `translations_${language}`;
+
+    // Check cache first
+    const cached = this.getFromCache(cacheKey);
+    if (cached && !this.isStale(cached)) {
+      console.log(`Loading translations for ${language} from cache`);
+      return of(cached.data);
+    }
+
+    // If cached but stale, try to use stale data while fetching fresh data
+    if (cached && this.isStale(cached) && !this.isExpired(cached)) {
+      console.log(`Using stale cache for ${language} while fetching fresh data`);
+      // Return stale data immediately
+      const staleObservable = of(cached.data);
+
+      // Fetch fresh data in background
+      this.fetchFreshTranslations(language, cacheKey).subscribe();
+
+      return staleObservable;
+    }
+
+    // Fetch fresh data
+    return this.fetchFreshTranslations(language, cacheKey);
+  }
+
+  /**
+   * Fetch fresh translations from backend
+   */
+  private fetchFreshTranslations(language: string, cacheKey: string): Observable<Translation> {
     const headers = new HttpHeaders({
-      'Accept-Language': language
+      'Accept-Language': language,
+      'Cache-Control': 'no-cache' // Force fresh request
     });
 
-    return this.http.get<ApiResponse>(`${this.apiUrl}/translations/${language}`, { headers })
+    return this.http.get<ApiResponse>(`${this.apiUrl}/translations/${language}`, {
+      headers,
+      observe: 'response' // Get full response to access headers
+    })
       .pipe(
         tap((response) => {
-          if (!response.success) {
-            throw new Error(response.error || 'Failed to load translations');
+          if (!response.body?.success) {
+            throw new Error(response.body?.error || 'Failed to load translations');
           }
+
+          // Store in cache
+          const etag = response.headers.get('ETag');
+          const cacheEntry: CacheEntry = {
+            data: response.body.translations,
+            timestamp: Date.now(),
+            etag: etag || undefined,
+            expiresAt: Date.now() + this.cacheConfig.maxAge
+          };
+
+          this.setCache(cacheKey, cacheEntry);
+          console.log(`Cached fresh translations for ${language}`);
         }),
         // Map to extract just the translations from the response
-        map((response) => response.translations),
+        map((response) => response.body!.translations),
         catchError((error) => {
           console.error(`Error loading translations for ${language}:`, error);
+
+          // Try to return stale cache if available
+          const staleCache = this.getFromCache(cacheKey);
+          if (staleCache) {
+            console.log(`Using stale cache for ${language} due to error`);
+            return of(staleCache.data);
+          }
+
           // Fallback to English if the requested language fails
           if (language !== 'en') {
             return this.loadTranslations('en');
@@ -106,13 +180,49 @@ export class TranslationService {
   }
 
   /**
-   * Get supported languages from backend
+   * Get supported languages from backend with caching
    */
   getSupportedLanguages(): Observable<LanguageInfo> {
-    return this.http.get<LanguageInfo>(`${this.apiUrl}/translations/meta/languages`)
+    const cacheKey = 'supported_languages';
+
+    // Check cache first
+    const cached = this.getFromCache(cacheKey);
+    if (cached && !this.isStale(cached)) {
+      console.log('Loading supported languages from cache');
+      return of(cached.data);
+    }
+
+    // Fetch fresh data
+    return this.http.get<LanguageInfo>(`${this.apiUrl}/translations/meta/languages`, {
+      observe: 'response'
+    })
       .pipe(
+        tap((response) => {
+          if (response.body?.success) {
+            // Store in cache with longer expiry for metadata
+            const etag = response.headers.get('ETag');
+            const cacheEntry: CacheEntry = {
+              data: response.body,
+              timestamp: Date.now(),
+              etag: etag || undefined,
+              expiresAt: Date.now() + (24 * 60 * 60 * 1000) // 24 hours for metadata
+            };
+
+            this.setCache(cacheKey, cacheEntry);
+            console.log('Cached supported languages');
+          }
+        }),
+        map((response) => response.body!),
         catchError((error) => {
           console.error('Error loading supported languages:', error);
+
+          // Try to return stale cache if available
+          const staleCache = this.getFromCache(cacheKey);
+          if (staleCache) {
+            console.log('Using stale cache for supported languages due to error');
+            return of(staleCache.data);
+          }
+
           return of({
             supportedLanguages: ['en', 'es', 'fr', 'de'],
             namespaces: ['translation'],
@@ -131,22 +241,53 @@ export class TranslationService {
   }
 
   /**
-   * Translate multiple keys at once
+   * Translate multiple keys at once with caching
    */
   translateBatch(keys: string[]): Observable<{ translations: { [key: string]: string }, success: boolean }> {
     const language = this.getCurrentLanguage();
+    const cacheKey = `batch_${language}_${keys.sort().join(',')}`;
 
+    // Check cache first
+    const cached = this.getFromCache(cacheKey);
+    if (cached && !this.isStale(cached)) {
+      console.log(`Loading batch translations for ${language} from cache`);
+      return of(cached.data);
+    }
+
+    // Fetch fresh data
     return this.http.post<{ translations: { [key: string]: string }, success: boolean }>(
       `${this.apiUrl}/translations/${language}/batch`,
-      { keys }
+      { keys },
+      { observe: 'response' }
     ).pipe(
       tap((response) => {
-        if (!response.success) {
+        if (!response.body?.success) {
           throw new Error('Failed to load batch translations');
         }
+
+        // Store in cache
+        const etag = response.headers.get('ETag');
+        const cacheEntry: CacheEntry = {
+          data: response.body,
+          timestamp: Date.now(),
+          etag: etag || undefined,
+          expiresAt: Date.now() + this.cacheConfig.maxAge
+        };
+
+        this.setCache(cacheKey, cacheEntry);
+        console.log(`Cached batch translations for ${language}`);
       }),
+      map((response) => response.body!),
       catchError((error) => {
         console.error('Error loading batch translations:', error);
+
+        // Try to return stale cache if available
+        const staleCache = this.getFromCache(cacheKey);
+        if (staleCache) {
+          console.log(`Using stale cache for batch translations due to error`);
+          return of(staleCache.data);
+        }
+
         // Return keys as fallback
         const fallback: { [key: string]: string } = {};
         keys.forEach(key => fallback[key] = key);
@@ -240,5 +381,78 @@ export class TranslationService {
     return path.split('.').reduce((current, key) => {
       return current && current[key] !== undefined ? current[key] : null;
     }, obj);
+  }
+
+  /**
+   * Cache management methods
+   */
+  private getFromCache(key: string): CacheEntry | null {
+    return this.cache.get(key) || null;
+  }
+
+  private setCache(key: string, entry: CacheEntry): void {
+    this.cache.set(key, entry);
+  }
+
+  private isStale(entry: CacheEntry): boolean {
+    return Date.now() > entry.timestamp + this.cacheConfig.maxAge;
+  }
+
+  private isExpired(entry: CacheEntry): boolean {
+    return Date.now() > entry.expiresAt + this.cacheConfig.staleWhileRevalidate;
+  }
+
+  /**
+   * Clear cache for a specific language or all cache
+   */
+  clearCache(language?: string): void {
+    if (language) {
+      // Clear cache for specific language
+      const keysToDelete = Array.from(this.cache.keys()).filter(key =>
+        key.includes(language) || key === 'supported_languages'
+      );
+      keysToDelete.forEach(key => this.cache.delete(key));
+      console.log(`Cleared cache for language: ${language}`);
+    } else {
+      // Clear all cache
+      this.cache.clear();
+      console.log('Cleared all translation cache');
+    }
+  }
+
+  /**
+   * Get cache statistics
+   */
+  getCacheStats(): { size: number; keys: string[]; entries: { [key: string]: { age: number; stale: boolean; expired: boolean } } } {
+    const entries: { [key: string]: { age: number; stale: boolean; expired: boolean } } = {};
+
+    this.cache.forEach((entry, key) => {
+      const age = Date.now() - entry.timestamp;
+      entries[key] = {
+        age,
+        stale: this.isStale(entry),
+        expired: this.isExpired(entry)
+      };
+    });
+
+    return {
+      size: this.cache.size,
+      keys: Array.from(this.cache.keys()),
+      entries
+    };
+  }
+
+  /**
+   * Force refresh translations for current language
+   */
+  forceRefresh(): Observable<Translation> {
+    const language = this.getCurrentLanguage();
+    const cacheKey = `translations_${language}`;
+
+    // Clear cache for current language
+    this.clearCache(language);
+
+    // Fetch fresh data
+    return this.fetchFreshTranslations(language, cacheKey);
   }
 }

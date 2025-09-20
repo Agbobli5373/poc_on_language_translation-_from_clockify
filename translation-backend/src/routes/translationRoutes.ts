@@ -22,6 +22,14 @@ router.get('/:language', async (req: Request, res: Response) => {
         // Get all translations for the language
         const translations = i18nService.getTranslations(language);
 
+        // Set cache headers for browser caching
+        const cacheMaxAge = 3600; // 1 hour in seconds
+        res.set({
+            'Cache-Control': `public, max-age=${cacheMaxAge}, stale-while-revalidate=86400`, // 1 day stale-while-revalidate
+            'ETag': `"${language}-${Date.now()}"`, // Simple ETag for cache validation
+            'Last-Modified': new Date().toUTCString()
+        });
+
         res.json({
             language,
             translations,
@@ -54,6 +62,14 @@ router.get('/:language/:key', async (req: Request, res: Response) => {
 
         // Get translation for the specific key
         const translation = i18nService.translate(key, language);
+
+        // Set cache headers for browser caching
+        const cacheMaxAge = 3600; // 1 hour in seconds
+        res.set({
+            'Cache-Control': `public, max-age=${cacheMaxAge}, stale-while-revalidate=86400`,
+            'ETag': `"${language}-${key}-${Date.now()}"`,
+            'Last-Modified': new Date().toUTCString()
+        });
 
         res.json({
             language,
@@ -88,6 +104,14 @@ router.get('/:language/nested/:prefix', async (req: Request, res: Response) => {
 
         // Get nested translations
         const translations = i18nService.getNestedTranslations(prefix, language);
+
+        // Set cache headers for browser caching
+        const cacheMaxAge = 3600; // 1 hour in seconds
+        res.set({
+            'Cache-Control': `public, max-age=${cacheMaxAge}, stale-while-revalidate=86400`,
+            'ETag': `"${language}-${prefix}-${Date.now()}"`,
+            'Last-Modified': new Date().toUTCString()
+        });
 
         res.json({
             language,
@@ -133,6 +157,14 @@ router.post('/:language/batch', async (req: Request, res: Response) => {
         // Get batch translations
         const translations = i18nService.translateBatch(keys, language);
 
+        // Set cache headers for browser caching
+        const cacheMaxAge = 3600; // 1 hour in seconds
+        res.set({
+            'Cache-Control': `public, max-age=${cacheMaxAge}, stale-while-revalidate=86400`,
+            'ETag': `"${language}-batch-${Date.now()}"`,
+            'Last-Modified': new Date().toUTCString()
+        });
+
         res.json({
             language,
             translations,
@@ -155,6 +187,14 @@ router.get('/meta/languages', async (req: Request, res: Response) => {
     try {
         const supportedLanguages = i18nService.getSupportedLanguages();
         const namespaces = i18nService.getNamespaces();
+
+        // Set cache headers for metadata (longer cache time as it changes less frequently)
+        const cacheMaxAge = 86400; // 24 hours in seconds
+        res.set({
+            'Cache-Control': `public, max-age=${cacheMaxAge}, stale-while-revalidate=604800`, // 1 week stale-while-revalidate
+            'ETag': `"meta-${Date.now()}"`,
+            'Last-Modified': new Date().toUTCString()
+        });
 
         res.json({
             supportedLanguages,

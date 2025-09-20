@@ -28,8 +28,8 @@ app.use(cors({
     origin: process.env.FRONTEND_URL || ['http://localhost:4200', 'http://localhost:3000'],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'Accept-Language', 'X-Requested-With'],
-    exposedHeaders: ['Content-Language']
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept-Language', 'X-Requested-With', 'Cache-Control', 'Pragma', 'If-None-Match'],
+    exposedHeaders: ['Content-Language', 'Cache-Control', 'ETag', 'Last-Modified']
 }));
 
 // Rate limiting
